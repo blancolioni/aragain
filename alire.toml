@@ -1,0 +1,35 @@
+name = "aragain"
+description = "A Z-machine interpreter for Rose"
+version = "0.3.0"
+long-description = """
+aragain plays version 3 Z-machine stories, such as Zork I, on Rose's
+console. It is the Rose package Games.Aragain. It builds for Rose's
+userland against a built Rose tree, which the link `rose` names
+(make rose ROSE_ROOT=...), until the Rose SDK is released
+(blancolioni/rose#2241).
+"""
+
+authors = ["Fraser Wilson"]
+maintainers-logins = ["blancolioni"]
+licenses = "GPL-3.0-or-later"
+website = "https://github.com/blancolioni/aragain"
+tags = ["rose", "z-machine", "fiction", "games"]
+
+project-files = ["aragain.gpr"]
+
+# Rose's userland run-time system and library are built with the host's
+# GNAT, so aragain must be too: "make toolchain" selects gnat_external
+# for this workspace.
+
+[configuration]
+generate_ada = false
+generate_gpr = false
+generate_c = false
+
+[gpr-externals]
+ARCH = ["x86_64", "i686"]
+
+# The command's spec, main and metadata are generated from its IDL.
+[[actions]]
+type = "pre-build"
+command = ["make", "generate"]

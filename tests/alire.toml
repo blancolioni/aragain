@@ -1,0 +1,12 @@
+name = "aragain_tests"
+description = "Host tests of aragain's Z-machine"
+version = "0.3.0"
+authors = ["Fraser Wilson"]
+maintainers-logins = ["blancolioni"]
+licenses = "GPL-3.0-or-later"
+project-files = ["aragain_tests.gpr"]
+
+[configuration]
+generate_ada = false
+generate_gpr = false
+generate_c = false
