@@ -5,9 +5,9 @@ plays version 3 stories, such as Zork I, on Rose's console. A game is the
 process's memory, which Rose keeps, so a game in progress survives a
 restart.
 
-aragain is the Rose package `Games.Aragain` (version in
-`idl/games-aragain.idl`). Its command is `aragain`, and its qualified name
-is `games.aragain.aragain`.
+aragain is the Rose package `Game.Aragain` (version in
+`idl/game-aragain.idl`). Its command is `aragain`, and its qualified name
+is `game.aragain.aragain`.
 
 ## Layout
 
@@ -40,7 +40,7 @@ that tree:
     make ARCH=x86_64                     # or alr build
     make ARCH=x86_64 package
 
-`make package` writes `build/packages/ARCH/games-aragain-VERSION.zip`
+`make package` writes `build/packages/ARCH/game-aragain-VERSION.zip`
 (ADR 0077 in the Rose tree), signed by the Rose tree's test key unless
 `KEY` names another, so a Rose built from that tree trusts it. Releases
 are re-signed with the Rose release key (blancolioni/rose#2242).

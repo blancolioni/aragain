@@ -17,7 +17,7 @@ with Rose.Words;
 with Aragain_Terminals;
 with Z_Machine.Execution;
 
-procedure Games.Aragain.Aragain
+procedure Game.Aragain.Aragain
   (Console       : in out Rose.Interfaces.Screens.Terminal
                              .Terminal_Object'Class;
    Clock_Service : in out Rose.Interfaces.Time.Clock.Clock_Object'Class;
@@ -124,4 +124,4 @@ begin
          raise;
    end;
    Aragain_Terminals.Finish (Screen);
-end Games.Aragain.Aragain;
+end Game.Aragain.Aragain;
