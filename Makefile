@@ -5,7 +5,7 @@
 #                             (once)
 #   make                      build aragain for Rose (alr build)
 #   make test                 play Zork I on the host, compare the transcript
-#   make package              build/packages/ARCH/games-aragain-VERSION.zip
+#   make package              build/packages/ARCH/game-aragain-VERSION.zip
 #
 # Building for Rose needs the link rose, to a Rose tree whose userland
 # run-time system and library are built (in the Rose tree: make ARCH=...
@@ -18,8 +18,8 @@ ARCH ?= x86_64
 export ARCH
 IDLE ?= idle
 
-VERSION := $(shell sed -n 's/.*Version *=> *"\(.*\)".*/\1/p' idl/games-aragain.idl)
-PACKAGE := build/packages/$(ARCH)/games-aragain-$(VERSION).zip
+VERSION := $(shell sed -n 's/.*Version *=> *"\(.*\)".*/\1/p' idl/game-aragain.idl)
+PACKAGE := build/packages/$(ARCH)/game-aragain-$(VERSION).zip
 PACKAGED := build/$(ARCH)/package/aragain
 
 # The key that signs the package: by default the Rose tree's test key,
@@ -52,7 +52,7 @@ build: check-rose
 generate: check-rose
 	mkdir -p build/generated
 	$(IDLE) --target user -I rose/interfaces -o build/generated \
-	    -I idl idl/games-aragain.idl idl/games-aragain-aragain.idl
+	    -I idl idl/game-aragain.idl idl/game-aragain-aragain.idl
 
 test:
 	cd tests && alr -n build
@@ -65,11 +65,11 @@ rose/build/package-keys/test.key:
 # make-package reads the Rose series and interface level from the tree it
 # runs in.
 package: build $(KEY).key
-	test -n "$(VERSION)" || { echo "idl/games-aragain.idl has no Version"; exit 1; }
+	test -n "$(VERSION)" || { echo "idl/game-aragain.idl has no Version"; exit 1; }
 	mkdir -p $(dir $(PACKAGED)) $(dir $(PACKAGE))
 	strip -o $(PACKAGED) build/$(ARCH)/bin/aragain
 	cd rose/ && python3 ./scripts/make-package $(abspath $(PACKAGE)) \
-	    --package Games.Aragain --version $(VERSION) \
+	    --package Game.Aragain --version $(VERSION) \
 	    --key $(abspath $(KEY)).key --target $(ARCH) \
 	    --command aragain=$(abspath $(PACKAGED))
 	cd rose/ && python3 ./scripts/check-package \

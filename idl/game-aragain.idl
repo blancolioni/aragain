@@ -1,14 +1,14 @@
 --  aragain, the Z-code interpreter (blancolioni/rose#1039), the Rose
---  package Games.Aragain. It began in the Rose tree, where it was the
+--  package Game.Aragain. It began in the Rose tree, where it was the
 --  first package that the install media installs from its archive (ADR
 --  0077, section 8), and left it for this repository (ADR 0076). Its
 --  version is the package's, which the Makefile reads from here, so that
 --  petal, which reads a command's package and version from its metadata,
---  finds its major. The other aspects come from Games, in Rose's
+--  finds its major. The other aspects come from Game, in Rose's
 --  interfaces.
 
-package Games.Aragain
+package Game.Aragain
   with Title   => "Aragain",
        Version => "0.3.0"
 is
-end Games.Aragain;
+end Game.Aragain;
