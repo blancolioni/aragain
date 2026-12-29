@@ -25,25 +25,26 @@ Testing the core needs only a host GNAT and Alire:
 
     make test
 
-Building for Rose needs a Rose tree with its userland run-time system and
-library built, and idle, Rose's IDL compiler. Until the Rose SDK is
-released (blancolioni/rose#2241), a link `rose` in this directory names
-that tree:
+Building for Rose needs the Rose SDK, a `rose-sdk-VERSION-ARCH.tar.xz`
+archive for one architecture (ADR 0076 in the Rose tree), and idle, Rose's
+IDL compiler. Each Rose release attaches an SDK for each architecture, and
+a built Rose tree makes one with `make ARCH=x86_64 sdk`. The GCC that
+builds aragain must have the same major version as the one that built the
+SDK, which the SDK checks.
 
-    # in the Rose tree, once for each ARCH
-    make ARCH=x86_64 config interfaces version user-library
+    tar -xJf rose-sdk-0.6.0-x86_64.tar.xz
+    make toolchain                       # once: the host GNAT, as Rose's
 
-    # here, once
-    make rose ROSE_ROOT=~/git/rose
-    make toolchain                       # the host GNAT, as Rose's
+    make ROSE_SDK=$PWD/rose-sdk-0.6.0-x86_64
+    make ROSE_SDK=$PWD/rose-sdk-0.6.0-x86_64 package
 
-    make ARCH=x86_64                     # or alr build
-    make ARCH=x86_64 package
-
-`make package` writes `build/packages/ARCH/game-aragain-VERSION.zip`
-(ADR 0077 in the Rose tree), signed by the Rose tree's test key unless
-`KEY` names another, so a Rose built from that tree trusts it. Releases
-are re-signed with the Rose release key (blancolioni/rose#2242).
+aragain is built for the SDK's architecture. `make package` writes
+`build/packages/ARCH/game-aragain-VERSION.zip` (ADR 0077 in the Rose
+tree), for the SDK's Rose series, signed by a test key that it makes in
+`build/package-keys` unless `KEY` names another. A Rose installs only a
+package signed by a key it trusts, so a release is signed again with the
+Rose release key (blancolioni/rose#2242), and published in the `rose`
+source.
 
 Issue numbers in the source comments, such as `#1039`, are
 blancolioni/rose's, where aragain began.
