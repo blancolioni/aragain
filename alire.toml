@@ -4,9 +4,7 @@ version = "0.3.0"
 long-description = """
 aragain plays version 3 Z-machine stories, such as Zork I, on Rose's
 console. It is the Rose package Game.Aragain. It builds for Rose's
-userland against a built Rose tree, which the link `rose` names
-(make rose ROSE_ROOT=...), until the Rose SDK is released
-(blancolioni/rose#2241).
+userland against the Rose SDK (make ROSE_SDK=...).
 """
 
 authors = ["Fraser Wilson"]
