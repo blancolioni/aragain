@@ -8,7 +8,9 @@
 --  interfaces.
 
 package Game.Aragain
-  with Title   => "Aragain",
-       Version => "0.3.0"
+  with Title    => "Aragain",
+       Version  => "0.3.0",
+       Summary  => "A Z-machine interpreter for interactive fiction",
+       Keywords => "game, interactive-fiction, z-machine"
 is
 end Game.Aragain;

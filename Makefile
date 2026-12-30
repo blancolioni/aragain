@@ -16,6 +16,12 @@
 IDLE ?= idle
 
 VERSION := $(shell sed -n 's/.*Version *=> *"\(.*\)".*/\1/p' idl/game-aragain.idl)
+# What the package is, for its manifest (blancolioni/rose ADR 0077,
+# section 1; rose#2420): its declaration's Summary, and its Keywords as
+# words, which make-package requires.
+SUMMARY := $(shell sed -n 's/.*Summary *=> *"\(.*\)".*/\1/p' idl/game-aragain.idl)
+comma := ,
+KEYWORDS := $(subst $(comma), ,$(shell sed -n 's/.*Keywords *=> *"\(.*\)".*/\1/p' idl/game-aragain.idl))
 
 ifdef ROSE_SDK
 # ARCH, USER_IDLE, GPRBUILD_CARGS and GPR_PROJECT_PATH, which gives
@@ -71,6 +77,7 @@ package: build $(KEY).key
 	strip -o $(PACKAGED) build/$(ARCH)/bin/aragain
 	cd $(ROSE_SDK) && python3 ./scripts/make-package $(abspath $(PACKAGE)) \
 	    --package Game.Aragain --version $(VERSION) \
+	    --summary "$(SUMMARY)" $(foreach k,$(KEYWORDS),--keyword $(k)) \
 	    --key $(abspath $(KEY)).key --target $(ARCH) \
 	    --command aragain=$(abspath $(PACKAGED))
 	cd $(ROSE_SDK) && python3 ./scripts/check-package \
